@@ -1,0 +1,13 @@
+{
+  "title": "renacyt-genero: código y base anonimizada del artículo «A Slower First Step: The Gender Gap in the First Promotion of Peruvian Researchers (RENACYT)»",
+  "upload_type": "software",
+    "description": "Código en Python y R, y base anonimizada (15 788 registros; 15 603 personas en riesgo), para reproducir el análisis del tiempo hasta el primer ascenso de mujeres y hombres en el Registro Nacional Científico, Tecnológico y de Innovación Tecnológica (RENACYT) del Perú, 2022–2026.",
+  "creators": [
+    {"name": "Barturén Sánchez, Lourdes Yosli", "affiliation": "Universidad Peruana Unión", "orcid": "0009-0008-7702-7734"},
+    {"name": "Musayón Oblitas, Ivonne Sadith", "affiliation": "Universidad Peruana Unión", "orcid": "0000-0002-5877-8857"},
+    {"name": "López Gonzales, Javier Linkolk", "affiliation": "Universidad Peruana Unión", "orcid": "0000-0003-0847-0552"}
+  ],
+  "license": "MIT",
+  "keywords": ["gender gap", "academic promotion", "survival analysis", "RENACYT", "Peru", "science policy"],
+  "language": "spa"
+}
