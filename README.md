@@ -37,6 +37,25 @@ Los datos no se incluyen porque el reporte original contiene nombres y documento
 
 `config.yaml` ya apunta a esos archivos. Ahí también están la fecha de corte, la semilla (20261103), el número de remuestras y el umbral de 30 investigadores por institución.
 
+### Base anonimizada
+
+La carpeta `data/anonimizada/` contiene la base de trabajo (`trayectorias_anonimizadas.csv`, 15 788 registros), sin nombres, documentos, URL ni código RENACYT: cada persona tiene un identificador aleatorio y las instituciones con menos de 30 investigadores se agrupan como «Otra». Al excluir a quienes ingresaron como Investigador Distinguido se obtienen las 15 603 personas en riesgo del análisis.
+
+| Columna | Descripción |
+|---|---|
+| `id` | Identificador aleatorio |
+| `mujer` | 1 = mujer; 0 = hombre |
+| `area` | Gran área OCDE (o «Sin área») |
+| `t0` | Inicio de vigencia de la primera calificación del reglamento 2021 |
+| `cohorte` | Año de `t0` |
+| `nivel0`, `nivel_actual` | Nivel de partida y nivel al 03/11/2026 |
+| `evento`, `tiempo` | 1 si ascendió; años hasta el primer ascenso o hasta la censura |
+| `n_ascensos`, `n_bajadas`, `n_tramos`, `niveles_ganados` | Cambios de nivel en el registro |
+| `anios_sistema` | Años en el registro |
+| `vino_2018` | 1 si tuvo calificación previa con el reglamento 2018 |
+| `activo` | Condición de actividad al 03/11/2026 |
+| `inst_grp` | Institución principal (agrupada) |
+
 ## 3. Ejecutar
 
 ```bash
@@ -93,7 +112,7 @@ python src/29_figuras_en.py     # todas las figuras en inglés, en outputs/figur
 
 ## 7. Datos personales
 
-`data/raw/` contiene nombres y documentos de identidad y **no se publica** (está en `.gitignore`). Las bases de trabajo (`data/processed/`) no guardan nombre, documento, URL ni código RENACYT; el código se usa solo en memoria para leer el historial.
+`data/raw/` contiene nombres y documentos de identidad y **no se publica** (está en `.gitignore`). Las bases de trabajo (`data/processed/`) no guardan nombre, documento, URL ni código RENACYT; el código se usa solo en memoria para leer el historial. Solo se publica la base de `data/anonimizada/`.
 
 ## 8. Cómo citar
 
