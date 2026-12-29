@@ -1,0 +1,51 @@
+# ============================================================
+# Configuración del proyecto renacyt-genero
+# Ajusten SOLO esta sección antes de correr los scripts.
+# ============================================================
+
+# --- Archivos de entrada ---
+paths:
+  # Base principal: reporte público RENACYT exportado de CTI Vitae (corte 03/11/2026)
+  reporte: data/raw/ReporteInvestigadores_2026-11-03.csv
+  # Solo para validar el historial (script 09). Si no existen, el 09 se omite.
+  validacion:
+    2023-12-29: data/raw/RENACYT_2023.xlsx
+    2024-05-30: data/raw/RENACYT_2024_05.csv
+  processed: data/processed
+  outputs: outputs
+
+# --- Fecha de corte de la base principal (día/mes/año del reporte) ---
+fecha_corte: "2026-11-03"
+# El reglamento 2021 rige desde febrero de 2022: tramos 2021 anteriores se tratan como error
+inicio_reglamento_2021: "2022-02-01"
+
+# --- Definición de la población ---
+poblacion:
+  min_inv_institucion: 30      # instituciones con menos investigadores -> "Otra (<30 inv.)"
+  min_anios_kmeans: 2          # años mínimos de observación para la tipología k-means
+
+# --- Partición del tiempo (H2: ¿dónde se concentra la brecha?) ---
+tramos_anios: [0, 1, 2]        # tramos 0–1, 1–2 y 2–fin
+min_eventos_subgrupo: 100      # subgrupos con menos ascensos no se estiman
+
+# --- Modelos ---
+cox:
+  penalizer: 0.0001            # estabiliza la estimación con muchas dummies de institución
+  area_referencia: "Ciencias Sociales"
+kmeans:
+  k: 3                         # elegido por silueta y estabilidad (ver 08, tabla 08_eleccion_k)
+  k_min: 2
+  k_max: 8
+  n_init: 50
+  n_estabilidad: 15            # arranques aleatorios para el índice de Rand ajustado
+  n_silueta: 5000              # submuestra para la silueta
+  vista_3d_elev: 20            # ángulo de la figura S1 (3D)
+  vista_3d_azim: -125
+
+semilla: 20261103
+
+# --- Remuestreo (intervalos de confianza) ---
+remuestreo:
+  bootstrap_rmst: 2000         # remuestras bootstrap para el IC del RMST (script 11)
+  simulaciones_ame: 2000       # extracciones para el IC de los efectos marginales (script 14)
+  bootstrap_abs: 500           # remuestras para las diferencias absolutas ajustadas (script 18)

@@ -1,0 +1,5 @@
+# Paquetes de R usados en src/afmd/23_afmd_trayectorias.R (R 4.3.3)
+# Instalar con: install.packages(c("FactoMineR", "ggplot2", "ggrepel"))
+FactoMineR 2.9
+ggplot2 3.4.4
+ggrepel 0.9.5
